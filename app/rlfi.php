@@ -161,17 +161,30 @@ else
 if(isset($_GET["language"]))
 {
 
-    if($_COOKIE["security_level"] == "2")
+    // ВИПРАВЛЕННЯ (CWE-98, CWE-22): включаються лише файли з білого списку,
+    // незалежно від cookie security_level. basename() відкидає шляхи й URL.
+    $available_languages = array("lang_en.php", "lang_fr.php", "lang_nl.php");
+
+    $requested = basename($_GET["language"]);
+
+    if(substr($requested, -4) != ".php")
     {
 
-         if(in_array($language, $available_languages)) include($language);
+        $requested .= ".php";
+
+    }
+
+    if(in_array($requested, $available_languages, true))
+    {
+
+        include($requested);
 
     }
 
     else
     {
 
-        include($language);
+        echo "<font color=\"red\">Unknown language!</font>";
 
     }
 
