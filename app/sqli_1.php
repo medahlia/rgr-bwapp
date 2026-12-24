@@ -20,7 +20,7 @@ include("security.php");
 include("security_level_check.php");
 include("selections.php");
 include("functions_external.php");
-include("connect.php");
+include("connect_i.php");
 
 function sqli($data)
 {
@@ -138,60 +138,48 @@ function sqli($data)
 if(isset($_GET["title"]))
 {
 
-    $title = $_GET["title"];
+    // ВИПРАВЛЕННЯ (CWE-89): параметризований запит замість конкатенації рядка.
+    // Значення передається в СУБД окремо від тексту SQL і не може змінити структуру запиту.
+    // Захист не залежить від cookie security_level, яку контролює клієнт.
+    $title = "%" . $_GET["title"] . "%";
 
-    $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+    $found = false;
 
-    $recordset = mysql_query($sql, $link);
+    $stmt = $link->prepare("SELECT title, release_year, main_character, genre, imdb FROM movies WHERE title LIKE ?");
 
-    if(!$recordset)
+    if($stmt)
     {
 
-        // die("Error: " . mysql_error());
+        $stmt->bind_param("s", $title);
+        $stmt->execute();
+        $stmt->bind_result($r_title, $r_year, $r_character, $r_genre, $r_imdb);
 
-?>
-
-        <tr height="50">
-
-            <td colspan="5" width="580"><?php die("Error: " . mysql_error()); ?></td>
-            <!--
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            -->
-
-        </tr>
-<?php
-
-    }
-
-    if(mysql_num_rows($recordset) != 0)
-    {
-
-        while($row = mysql_fetch_array($recordset))         
+        while($stmt->fetch())
         {
 
-            // print_r($row);
+            $found = true;
 
 ?>
 
         <tr height="30">
 
-            <td><?php echo $row["title"]; ?></td>
-            <td align="center"><?php echo $row["release_year"]; ?></td>
-            <td><?php echo $row["main_character"]; ?></td>
-            <td align="center"><?php echo $row["genre"]; ?></td>
-            <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>" target="_blank">Link</a></td>
+            <td><?php echo htmlspecialchars($r_title, ENT_QUOTES, "UTF-8"); ?></td>
+            <td align="center"><?php echo htmlspecialchars($r_year, ENT_QUOTES, "UTF-8"); ?></td>
+            <td><?php echo htmlspecialchars($r_character, ENT_QUOTES, "UTF-8"); ?></td>
+            <td align="center"><?php echo htmlspecialchars($r_genre, ENT_QUOTES, "UTF-8"); ?></td>
+            <td align="center"><a href="http://www.imdb.com/title/<?php echo urlencode($r_imdb); ?>" target="_blank">Link</a></td>
 
         </tr>
 <?php
 
         }
 
+        $stmt->close();
+
     }
 
-    else
+    // ВИПРАВЛЕННЯ (CWE-209): текст помилки СУБД більше не виводиться користувачеві.
+    if(!$found)
     {
 
 ?>
@@ -199,19 +187,13 @@ if(isset($_GET["title"]))
         <tr height="30">
 
             <td colspan="5" width="580">No movies were found!</td>
-            <!--
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            -->
 
         </tr>
 <?php
 
     }
 
-    mysql_close($link);
+    $link->close();
 
 }
 
