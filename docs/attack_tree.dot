@@ -1,0 +1,20 @@
+digraph AT {
+  graph [rankdir=LR, fontname="Liberation Serif", nodesep=0.25, ranksep=0.5];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", fontname="Liberation Serif", fontsize=12];
+  edge [arrowhead=none];
+  G  [label="ЦІЛЬ: виконати довільні команди\nна сервері bWAPP", fillcolor="#F4CCCC"];
+  A  [label="1. Отримати сеанс\nкористувача (OR)", fillcolor="#FCE4D6"];
+  A1 [label="1.1 Увійти зі стандартними\nобліковими даними bee/bug"];
+  A2 [label="1.2 Зареєструвати новий\nобліковий запис"];
+  A3 [label="1.3 Викрасти сесію через XSS\n(cookie без HttpOnly)"];
+  B  [label="2. Передати шкідливі дані\nу небезпечний приймач (OR)", fillcolor="#FCE4D6"];
+  B1 [label="2.1 Ін’єкція команд ОС\ncommandi.php: «host; cmd»\nCWE-78"];
+  B2 [label="2.2 Ін’єкція PHP-коду\nphpi.php: eval(message)\nCWE-95"];
+  B3 [label="2.3 Віддалене включення файлу\nrlfi.php?language=http://…\nCWE-98 (якщо allow_url_include)"];
+  B4 [label="2.4 Локальне включення +\nотруєння журналу\nrlfi.php?language=/var/log/…"];
+  C  [label="3. Обійти захист: підмінити\ncookie security_level=0", fillcolor="#FCE4D6"];
+  AND [label="AND", shape=circle, fillcolor="#D9D9D9", fontsize=10, width=0.5, fixedsize=true];
+  G -> AND; AND -> A; AND -> B; AND -> C;
+  A -> A1; A -> A2; A -> A3;
+  B -> B1; B -> B2; B -> B3; B -> B4;
+}

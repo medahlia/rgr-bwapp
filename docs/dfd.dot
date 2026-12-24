@@ -1,0 +1,29 @@
+digraph DFD {
+  graph [rankdir=LR, fontname="Liberation Serif", fontsize=14, nodesep=0.6, ranksep=0.9, bgcolor="white"];
+  node  [fontname="Liberation Serif", fontsize=13];
+  edge  [fontname="Liberation Serif", fontsize=11];
+
+  E1 [label="E1\nКористувач\n(браузер)", shape=box, style="filled", fillcolor="#EDEDED"];
+  E2 [label="E2\nЗловмисник\n(браузер / curl)", shape=box, style="filled", fillcolor="#EDEDED"];
+  E3 [label="E3\nЗовнішній\nDNS-сервер", shape=box, style="filled", fillcolor="#EDEDED"];
+
+  subgraph cluster_tb1 {
+    label="Межа довіри TB1: сервер застосунку (контейнер bwapp)"; style="dashed"; color="#C00000"; fontcolor="#C00000";
+    P1 [label="P1\nВебсервер Apache\n+ PHP (bWAPP)", shape=ellipse, style="filled", fillcolor="#DDEBF7"];
+    P2 [label="P2\nКомандна оболонка ОС\n(shell_exec → nslookup)", shape=ellipse, style="filled", fillcolor="#DDEBF7"];
+    DS2 [label="DS2 | Файлова\nсистема\n(PHP-код, settings.php,\n/etc/passwd, сесії)", shape=record, style="filled", fillcolor="#FFF2CC"];
+    subgraph cluster_tb2 {
+      label="Межа довіри TB2: СУБД"; style="dashed"; color="#7030A0"; fontcolor="#7030A0";
+      DS1 [label="DS1 | MySQL bWAPP\n(users, movies, blog)", shape=record, style="filled", fillcolor="#FFF2CC"];
+    }
+  }
+
+  E1 -> P1 [label="F1: HTTP-запит\n(форми, параметри, cookie)"];
+  P1 -> E1 [label="F2: HTTP-відповідь\n(HTML)"];
+  E2 -> P1 [label="F1': шкідливі\nпараметри"];
+  P1 -> DS1 [label="F3: SQL-запит"];
+  DS1 -> P1 [label="F4: результати"];
+  P1 -> DS2 [label="F5: include / читання\nфайлів, сесії"];
+  P1 -> P2 [label="F6: рядок команди"];
+  P2 -> E3 [label="F7: DNS-запит"];
+}
