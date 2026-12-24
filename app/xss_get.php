@@ -141,7 +141,9 @@ function xss($data)
         else            
         { 
 
-            echo "Welcome " . xss($firstname) . " " . xss($lastname);   
+            // ВИПРАВЛЕННЯ (CWE-79): контекстне кодування виводу (HTML-сутності) завжди,
+            // незалежно від cookie security_level.
+            echo "Welcome " . xss_check_3($firstname) . " " . xss_check_3($lastname);   
 
         }
 
