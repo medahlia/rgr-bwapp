@@ -296,7 +296,7 @@ while($row = $recordset->fetch_object())
         <tr height="40">
 
             <td align="center"><?php echo $row->id; ?></td>
-            <td><?php echo $row->owner; ?></td>
+            <td><?php echo xss_check_3($row->owner); ?></td>
             <td><?php echo $row->date; ?></td>
             <td><?php echo xss_check_3($row->entry); ?></td>
 
@@ -315,9 +315,9 @@ while($row = $recordset->fetch_object())
         <tr height="40">
 
             <td align="center"><?php echo $row->id; ?></td>
-            <td><?php echo $row->owner; ?></td>
+            <td><?php echo xss_check_3($row->owner); ?></td>
             <td><?php echo $row->date; ?></td>
-            <td><?php echo xss_check_4($row->entry); ?></td>
+            <td><?php echo xss_check_3($row->entry); ?></td>
 
         </tr>
 
@@ -333,9 +333,9 @@ while($row = $recordset->fetch_object())
         <tr height="40">
 
             <td align="center"><?php echo $row->id; ?></td>
-            <td><?php echo $row->owner; ?></td>
+            <td><?php echo xss_check_3($row->owner); ?></td>
             <td><?php echo $row->date; ?></td>
-            <td><?php echo $row->entry; ?></td>
+            <td><?php /* ВИПРАВЛЕННЯ (CWE-79): кодування під час виводу */ echo xss_check_3($row->entry); ?></td>
 
         </tr>
 
