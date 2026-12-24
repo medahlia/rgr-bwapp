@@ -137,7 +137,21 @@ function commandi($data)
         else
         {
 
-            echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
+            // ВИПРАВЛЕННЯ (CWE-78): білий список символів імені вузла + escapeshellarg.
+            // Метасимволи оболонки (; | & $ ` пробіл) не проходять перевірку.
+            if(preg_match('/^[A-Za-z0-9][A-Za-z0-9.-]{0,252}$/', $target))
+            {
+
+                echo "<p align=\"left\">" . htmlspecialchars(shell_exec("nslookup " . escapeshellarg($target)), ENT_QUOTES, "UTF-8") . "</p>";
+
+            }
+
+            else
+            {
+
+                echo "<p align=\"left\"><font color=\"red\">Invalid host name!</font></p>";
+
+            }
 
         }
 
