@@ -1,0 +1,110 @@
+
+raesene/bwapp (ubuntu 14.04)
+============================
+Total: 28 (HIGH: 28, CRITICAL: 0)
+
+┌───────────────────┬──────────────────┬──────────┬────────┬────────────────────┬────────────────────┬──────────────────────────────────────────────────────────────┐
+│      Library      │  Vulnerability   │ Severity │ Status │ Installed Version  │   Fixed Version    │                            Title                             │
+├───────────────────┼──────────────────┼──────────┼────────┼────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ apt               │ CVE-2016-1252    │ HIGH     │ fixed  │ 1.0.1ubuntu2.10    │ 1.0.1ubuntu2.17    │ The apt package in Debian jessie before 1.0.9.8.4, in Debian │
+│                   │                  │          │        │                    │                    │ unstable ...                                                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-1252                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2019-3462    │          │        │                    │ 1.0.1ubuntu2.19    │ Incorrect sanitation of the 302 redirect field in HTTP       │
+│                   │                  │          │        │                    │                    │ transport metho ......                                       │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2019-3462                    │
+├───────────────────┼──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│ apt-utils         │ CVE-2016-1252    │          │        │                    │ 1.0.1ubuntu2.17    │ The apt package in Debian jessie before 1.0.9.8.4, in Debian │
+│                   │                  │          │        │                    │                    │ unstable ...                                                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-1252                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2019-3462    │          │        │                    │ 1.0.1ubuntu2.19    │ Incorrect sanitation of the 302 redirect field in HTTP       │
+│                   │                  │          │        │                    │                    │ transport metho ......                                       │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2019-3462                    │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ git               │ CVE-2016-2315    │          │        │ 1:1.9.1-1ubuntu0.2 │ 1:1.9.1-1ubuntu0.3 │ git: path_name() integer truncation and overflow leading to  │
+│                   │                  │          │        │                    │                    │ buffer overflow                                              │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-2315                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2018-11235   │          │        │                    │ 1:1.9.1-1ubuntu0.8 │ git: arbitrary code execution when recursively cloning a     │
+│                   │                  │          │        │                    │                    │ malicious repository                                         │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2018-11235                   │
+├───────────────────┼──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│ git-man           │ CVE-2016-2315    │          │        │                    │ 1:1.9.1-1ubuntu0.3 │ git: path_name() integer truncation and overflow leading to  │
+│                   │                  │          │        │                    │                    │ buffer overflow                                              │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-2315                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2018-11235   │          │        │                    │ 1:1.9.1-1ubuntu0.8 │ git: arbitrary code execution when recursively cloning a     │
+│                   │                  │          │        │                    │                    │ malicious repository                                         │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2018-11235                   │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ gnupg             │ CVE-2016-6313    │          │        │ 1.4.16-1ubuntu2.3  │ 1.4.16-1ubuntu2.4  │ libgcrypt: PRNG output is predictable                        │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-6313                    │
+├───────────────────┤                  │          │        │                    │                    │                                                              │
+│ gpgv              │                  │          │        │                    │                    │                                                              │
+│                   │                  │          │        │                    │                    │                                                              │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libapt-inst1.5    │ CVE-2016-1252    │          │        │ 1.0.1ubuntu2.10    │ 1.0.1ubuntu2.17    │ The apt package in Debian jessie before 1.0.9.8.4, in Debian │
+│                   │                  │          │        │                    │                    │ unstable ...                                                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-1252                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2019-3462    │          │        │                    │ 1.0.1ubuntu2.19    │ Incorrect sanitation of the 302 redirect field in HTTP       │
+│                   │                  │          │        │                    │                    │ transport metho ......                                       │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2019-3462                    │
+├───────────────────┼──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libapt-pkg4.12    │ CVE-2016-1252    │          │        │                    │ 1.0.1ubuntu2.17    │ The apt package in Debian jessie before 1.0.9.8.4, in Debian │
+│                   │                  │          │        │                    │                    │ unstable ...                                                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-1252                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2019-3462    │          │        │                    │ 1.0.1ubuntu2.19    │ Incorrect sanitation of the 302 redirect field in HTTP       │
+│                   │                  │          │        │                    │                    │ transport metho ......                                       │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2019-3462                    │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin          │ CVE-2015-7547    │          │        │ 2.19-0ubuntu6.6    │ 2.19-0ubuntu6.7    │ glibc: getaddrinfo stack-based buffer overflow               │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2015-7547                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2018-1000001 │          │        │                    │ 2.19-0ubuntu6.14   │ glibc: realpath() buffer underflow when getcwd() returns     │
+│                   │                  │          │        │                    │                    │ relative path allows privilege escalation...                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2018-1000001                 │
+├───────────────────┼──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc6             │ CVE-2015-7547    │          │        │                    │ 2.19-0ubuntu6.7    │ glibc: getaddrinfo stack-based buffer overflow               │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2015-7547                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2018-1000001 │          │        │                    │ 2.19-0ubuntu6.14   │ glibc: realpath() buffer underflow when getcwd() returns     │
+│                   │                  │          │        │                    │                    │ relative path allows privilege escalation...                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2018-1000001                 │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libgcrypt11       │ CVE-2016-6313    │          │        │ 1.5.3-2ubuntu4.2   │ 1.5.3-2ubuntu4.4   │ libgcrypt: PRNG output is predictable                        │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-6313                    │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl1.0.0       │ CVE-2016-2107    │          │        │ 1.0.1f-1ubuntu2.16 │ 1.0.1f-1ubuntu2.19 │ openssl: Padding oracle in AES-NI CBC MAC check              │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-2107                    │
+│                   ├──────────────────┤          │        │                    │                    ├──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2016-2108    │          │        │                    │                    │ openssl: Memory corruption in the ASN.1 encoder              │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-2108                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2016-6304    │          │        │                    │ 1.0.1f-1ubuntu2.20 │ openssl: OCSP Status Request extension unbounded memory      │
+│                   │                  │          │        │                    │                    │ growth                                                       │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-6304                    │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ multiarch-support │ CVE-2015-7547    │          │        │ 2.19-0ubuntu6.6    │ 2.19-0ubuntu6.7    │ glibc: getaddrinfo stack-based buffer overflow               │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2015-7547                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2018-1000001 │          │        │                    │ 2.19-0ubuntu6.14   │ glibc: realpath() buffer underflow when getcwd() returns     │
+│                   │                  │          │        │                    │                    │ relative path allows privilege escalation...                 │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2018-1000001                 │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ openssl           │ CVE-2016-2107    │          │        │ 1.0.1f-1ubuntu2.16 │ 1.0.1f-1ubuntu2.19 │ openssl: Padding oracle in AES-NI CBC MAC check              │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-2107                    │
+│                   ├──────────────────┤          │        │                    │                    ├──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2016-2108    │          │        │                    │                    │ openssl: Memory corruption in the ASN.1 encoder              │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-2108                    │
+│                   ├──────────────────┤          │        │                    ├────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2016-6304    │          │        │                    │ 1.0.1f-1ubuntu2.20 │ openssl: OCSP Status Request extension unbounded memory      │
+│                   │                  │          │        │                    │                    │ growth                                                       │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2016-6304                    │
+├───────────────────┼──────────────────┤          │        ├────────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ sudo              │ CVE-2017-1000367 │          │        │ 1.8.9p5-1ubuntu1.2 │ 1.8.9p5-1ubuntu1.4 │ sudo: Privilege escalation in via improper                   │
+│                   │                  │          │        │                    │                    │ get_process_ttyname() parsing                                │
+│                   │                  │          │        │                    │                    │ https://avd.aquasec.com/nvd/cve-2017-1000367                 │
+└───────────────────┴──────────────────┴──────────┴────────┴────────────────────┴────────────────────┴──────────────────────────────────────────────────────────────┘

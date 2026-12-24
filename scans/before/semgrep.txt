@@ -1,0 +1,873 @@
+                     
+                     
+┌───────────────────┐
+│ 123 Code Findings │
+└───────────────────┘
+                         
+    app/admin/phpinfo.php
+   ❯❯❱ php.lang.security.phpinfo-use.phpinfo-use
+          The 'phpinfo' function may reveal sensitive information about your environment.
+          Details: https://sg.run/W82E                                                   
+                                                                                         
+           19┆ phpinfo();
+                        
+    app/ba_forgotten.php
+    ❯❱ php.lang.security.injection.tainted-url-host.tainted-url-host
+          User data flows into the host portion of this manually-constructed URL. This could allow an attacker
+          to send data to their own server, potentially exposing sensitive data such as cookies or            
+          authorization information sent with this request. They could also probe internal servers or other   
+          resources that the server running this code can access. (This is called server-side request forgery,
+          or SSRF.) Do not allow arbitrary hosts. Instead, create an allowlist for approved hosts, or hardcode
+          the correct host.                                                                                   
+          Details: https://sg.run/Y8no                                                                        
+                                                                                                              
+          164┆ $content.= "Click the link to reset and change your secret: http://" . $server .       
+               "/bWAPP/secret_change.php?email=" . $email_enc . "&reset_code=" . $reset_code . "\n\n";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          301┆ echo $message;
+                    
+    app/backdoor.php
+    ❯❱ php.lang.security.injection.tainted-filename.tainted-filename
+          File name based on user input risks server-side request forgery.
+          Details: https://sg.run/Ayqp                                    
+                                                                          
+            1┆ <?php if(isset($_REQUEST["upload"])){$dir=$_REQUEST["uploadDir"];if(phpversion()<'4.1.0'){$
+               file=$HTTP_POST_FILES["file"]["name"];@move_uploaded_file($HTTP_POST_FILES["file"]["tmp_nam
+               e"],$dir."/".$file) or die();}else{$file=$_FILES["file"]["name"];@move_uploaded_file($_FILE
+               S["file"]["tmp_name"],$dir."/".$file) or die();}@chmod($dir."/".$file,0755);echo "File     
+               uploaded";}else {echo "<form action=".$_SERVER["PHP_SELF"]." method=POST                   
+               enctype=multipart/form-data><input type=hidden name=MAX_FILE_SIZE value=1000000000><b>NSA  
+               file uploader</b><br><input name=file type=file><br>to directory: <input type=text         
+               name=uploadDir value=/var/www/bWAPP/images> <input type=submit name=upload                 
+               value=upload></form><img src=./images/nsa.jpg>";}?>                                        
+                 
+    app/bof_1.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(shell_exec("./apps/movie_search " . $title));
+          141┆ echo shell_exec("./apps/movie_search " . $title);
+   
+    ❯❱ php.lang.security.injection.tainted-exec.tainted-exec
+          User input is passed to a function that executes a shell command. This can lead to remote code
+          execution.                                                                                    
+          Details: https://sg.run/kxEEz                                                                 
+                                                                                                        
+          141┆ echo shell_exec("./apps/movie_search " . $title);
+   
+   ❯❯❱ php.lang.security.tainted-exec.tainted-exec
+          Executing non-constant commands. This can lead to command injection. You should use
+          `escapeshellarg()` when using command.                                             
+          Details: https://sg.run/JAkP                                                       
+                                                                                             
+          141┆ echo shell_exec("./apps/movie_search " . $title);
+                        
+    app/clickjacking.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("<p>You ordered <b>" . $ticket_quantity . "</b> movie tickets. Total amount
+              charged from your account automatically: <b>" . $total_amount . " EUR</b>.</p>");                       
+          111┆ echo "<p>You ordered <b>" . $ticket_quantity . "</b> movie tickets. Total amount charged
+               from your account automatically: <b>" . $total_amount . " EUR</b>.</p>";                
+                    
+    app/commandi.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) .
+              "</p>");                                                                                          
+          140┆ echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
+   
+    ❯❱ php.lang.security.injection.tainted-exec.tainted-exec
+          User input is passed to a function that executes a shell command. This can lead to remote code
+          execution.                                                                                    
+          Details: https://sg.run/kxEEz                                                                 
+                                                                                                        
+          140┆ echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
+   
+   ❯❯❱ php.lang.security.tainted-exec.tainted-exec
+          Executing non-constant commands. This can lead to command injection. You should use
+          `escapeshellarg()` when using command.                                             
+          Details: https://sg.run/JAkP                                                       
+                                                                                             
+          140┆ echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
+                          
+    app/commandi_blind.php
+    ❯❱ php.lang.security.injection.tainted-exec.tainted-exec
+          User input is passed to a function that executes a shell command. This can lead to remote code
+          execution.                                                                                    
+          Details: https://sg.run/kxEEz                                                                 
+                                                                                                        
+          149┆ shell_exec("ping -n 1 " . commandi($target));
+   
+   ❯❯❱ php.lang.security.tainted-exec.tainted-exec
+          Executing non-constant commands. This can lead to command injection. You should use
+          `escapeshellarg()` when using command.                                             
+          Details: https://sg.run/JAkP                                                       
+                                                                                             
+          149┆ shell_exec("ping -n 1 " . commandi($target));
+   
+    ❯❱ php.lang.security.injection.tainted-exec.tainted-exec
+          User input is passed to a function that executes a shell command. This can lead to remote code
+          execution.                                                                                    
+          Details: https://sg.run/kxEEz                                                                 
+                                                                                                        
+          160┆ shell_exec("ping -c 1 " . commandi($target));
+   
+   ❯❯❱ php.lang.security.tainted-exec.tainted-exec
+          Executing non-constant commands. This can lead to command injection. You should use
+          `escapeshellarg()` when using command.                                             
+          Details: https://sg.run/JAkP                                                       
+                                                                                             
+          160┆ shell_exec("ping -c 1 " . commandi($target));
+                         
+    app/cs_validation.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          307┆ <?php echo $message;?>
+                  
+    app/csrf_2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(ucwords($_SESSION["login"]));
+          101┆ <td><font color="red">Welcome <?php if(isset($_SESSION["login"])){echo
+               ucwords($_SESSION["login"]);}?></font></td>                           
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($_SESSION["amount"]);
+          113┆ <p>Amount on your account: <b> <?php echo $_SESSION["amount"] ?> EUR</b></p>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($_SESSION["token"]);
+          129┆ <input type="hidden" id="token" name="token" value="<?php echo $_SESSION["token"]?>">
+                  
+    app/csrf_3.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($login);
+          213┆ <input type="hidden" name="login" value="<?php echo $login;?>">
+                                 
+    app/directory_traversal_1.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($directory_traversal_error);
+          254┆ echo $directory_traversal_error;
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($directory_traversal_error);
+          277┆ echo $directory_traversal_error;
+                                 
+    app/directory_traversal_2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($directory_traversal_error);
+          255┆ echo $directory_traversal_error;
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($directory_traversal_error);
+          275┆ echo $directory_traversal_error;
+                        
+    app/hostheader_2.php
+    ❯❱ php.lang.security.injection.tainted-url-host.tainted-url-host
+          User data flows into the host portion of this manually-constructed URL. This could allow an attacker
+          to send data to their own server, potentially exposing sensitive data such as cookies or            
+          authorization information sent with this request. They could also probe internal servers or other   
+          resources that the server running this code can access. (This is called server-side request forgery,
+          or SSRF.) Do not allow arbitrary hosts. Instead, create an allowlist for approved hosts, or hardcode
+          the correct host.                                                                                   
+          Details: https://sg.run/Y8no                                                                        
+                                                                                                              
+          116┆ $content.= "Click the link to reset and change your secret: http://" . $server .       
+               "/bWAPP/secret_change.php?email=" . $email_enc . "&reset_code=" . $reset_code . "\n\n";
+                 
+    app/hpp-2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          133┆ <?php echo $message ?>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(hpp($name));
+          189┆ <td align="center"> <a href=hpp-3.php?movie=<?php echo $row["id"]; ?>&name=<?php echo
+               hpp($name);?>&action=vote>Vote</a></td>                                              
+                 
+    app/hpp-3.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           47┆ $sql = "SELECT * FROM movies WHERE id = '" . sqli_check_2($movie) . "'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          149┆ <?php echo $message ?>
+                     
+    app/htmli_get.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . htmli($firstname) . " " . htmli($lastname));
+          144┆ echo "Welcome " . htmli($firstname) . " " . htmli($lastname);
+                      
+    app/htmli_post.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . htmli($firstname) . " " .  htmli($lastname));
+          144┆ echo "Welcome " . htmli($firstname) . " " .  htmli($lastname);
+                        
+    app/htmli_stored.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           81┆ $sql = "INSERT INTO blog (date, entry, owner) VALUES (now(),'" . $entry . "','" . $owner .
+               "')";                                                                                     
+                   
+    app/iframei.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["ParamHeight"]));
+          126┆ <iframe frameborder="0" src="robots.txt" height="<?php echo xss($_GET["ParamHeight"])?>"
+               width="<?php echo xss($_GET["ParamWidth"])?>"></iframe>                                 
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["ParamWidth"]));
+          126┆ <iframe frameborder="0" src="robots.txt" height="<?php echo xss($_GET["ParamHeight"])?>"
+               width="<?php echo xss($_GET["ParamWidth"])?>"></iframe>                                 
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["ParamUrl"]));
+          135┆ <iframe frameborder="0" src="<?php echo xss($_GET["ParamUrl"])?>" height="<?php echo
+               xss($_GET["ParamHeight"])?>" width="<?php echo xss($_GET["ParamWidth"])?>"></iframe>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["ParamHeight"]));
+          135┆ <iframe frameborder="0" src="<?php echo xss($_GET["ParamUrl"])?>" height="<?php echo
+               xss($_GET["ParamHeight"])?>" width="<?php echo xss($_GET["ParamWidth"])?>"></iframe>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["ParamWidth"]));
+          135┆ <iframe frameborder="0" src="<?php echo xss($_GET["ParamUrl"])?>" height="<?php echo
+               xss($_GET["ParamHeight"])?>" width="<?php echo xss($_GET["ParamWidth"])?>"></iframe>
+                                    
+    app/information_disclosure_1.php
+   ❯❯❱ php.lang.security.phpinfo-use.phpinfo-use
+          The 'phpinfo' function may reveal sensitive information about your environment.
+          Details: https://sg.run/W82E                                                   
+                                                                                         
+           30┆ phpinfo();
+            ⋮┆----------------------------------------
+           45┆ phpinfo();
+                                        
+    app/insecure_direct_object_ref_1.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($login);
+          213┆ <input type="hidden" name="login" value="<?php echo $login;?>">
+                                        
+    app/insecure_direct_object_ref_2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("<p>You ordered <b>" . $ticket_quantity . "</b> movie tickets.</p>");
+          126┆ echo "<p>You ordered <b>" . $ticket_quantity . "</b> movie tickets.</p>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<p>Total amount charged from your account automatically: <b>" .
+              $total_amount . " EUR</b>.</p>");                                                            
+          127┆ echo "<p>Total amount charged from your account automatically: <b>" . $total_amount . "
+               EUR</b>.</p>";                                                                         
+                        
+    app/ldap_connect.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(ucwords($_SESSION["login"]));
+          294┆ <td><font color="red">Welcome <?php if(isset($_SESSION["login"])){echo
+               ucwords($_SESSION["login"]);}?></font></td>                           
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_SESSION["ldap"]["login"])?$_SESSION["ldap"]["login"]:$login);
+          316┆ <input type="text" id="login" name="login" value="<?php echo                     
+               isset($_SESSION["ldap"]["login"])?$_SESSION["ldap"]["login"]:$login;?>" size="20"
+               autocomplete="off"></p>                                                          
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_SESSION["ldap"]["password"])?"":$password);
+          319┆ <input type="password" id="password" name="password" value="<?php echo                 
+               isset($_SESSION["ldap"]["password"])?"":$password;?>" size="20" autocomplete="off"></p>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_SESSION["ldap"]["server"])?$_SESSION["ldap"]["server"]:$server);
+          322┆ <input type="text" id="server" name="server" value="<?php echo                           
+               isset($_SESSION["ldap"]["server"])?$_SESSION["ldap"]["server"]:$server;?>" size="20"></p>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_SESSION["ldap"]["dn"])?$_SESSION["ldap"]["dn"]:$dn);
+          325┆ <input type="text" id="dn" name="dn" value="<?php echo                       
+               isset($_SESSION["ldap"]["dn"])?$_SESSION["ldap"]["dn"]:$dn;?>" size="20"></p>
+                 
+    app/ldapi.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($objectsid);
+          297┆ <td align="center"><?php echo $objectsid?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($samaccountname);
+          298┆ <td><?php echo $samaccountname?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($userprincipalname);
+          299┆ <td><?php echo $userprincipalname?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($cn);
+          300┆ <td><?php echo $cn?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($givenname);
+          301┆ <td><?php echo $givenname?></td>
+                   
+    app/phpinfo.php
+   ❯❯❱ php.lang.security.phpinfo-use.phpinfo-use
+          The 'phpinfo' function may reveal sensitive information about your environment.
+          Details: https://sg.run/W82E                                                   
+                                                                                         
+           19┆ phpinfo();
+                                  
+    app/restrict_folder_access.php
+    ❯❱ php.lang.security.injection.tainted-filename.tainted-filename
+          File name based on user input risks server-side request forgery.
+          Details: https://sg.run/Ayqp                                    
+                                                                          
+           40┆ if(is_file($file))
+            ⋮┆----------------------------------------
+           53┆ header("Content-Length: " . filesize($file));
+            ⋮┆----------------------------------------
+           59┆ readfile($file) or die("Couldn't open $file.");
+                  
+    app/sqli_1.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          143┆ $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          181┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          182┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          183┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          184┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          185┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
+                     
+    app/sqli_10-2.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           64┆ $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+                   
+    app/sqli_11.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          153┆ $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          182┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          183┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          184┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          185┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          186┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
+                   
+    app/sqli_12.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          160┆ $sql = "INSERT INTO blog (id, date, entry, owner) VALUES (" . ++$id . ",'" . date('Y-m-d',
+               time()) . "','" . $entry . "','" . $owner . "');";                                        
+                   
+    app/sqli_13.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          213┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          214┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          215┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          216┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          217┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
+                   
+    app/sqli_14.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          138┆ $sql = "SELECT * FROM movies WHERE title = '" . sqli($title) . "' COLLATE NOCASE";
+                   
+    app/sqli_15.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           65┆ $sql = "SELECT * FROM movies WHERE title = '" . sqli($title) . "'";
+                   
+    app/sqli_16.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          144┆ $sql = "SELECT * FROM users WHERE login = '" . $login . "'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          184┆ echo $message;
+                  
+    app/sqli_2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          213┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          214┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          215┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          216┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          217┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
+                  
+    app/sqli_3.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          140┆ $sql = "SELECT * FROM heroes WHERE login = '" . $login . "' AND password = '" . $password .
+               "'";                                                                                       
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          180┆ echo $message;
+                  
+    app/sqli_4.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          131┆ $sql = "SELECT * FROM movies WHERE title = '" . sqli($title) . "'";
+                  
+    app/sqli_5.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("We have <b>" . $tickets_stock . "</b> movie tickets available in our
+              stock.");                                                                                         
+          161┆ echo "We have <b>" . $tickets_stock . "</b> movie tickets available in our stock.";
+                  
+    app/sqli_6.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          143┆ $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          181┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          182┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          183┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          184┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          185┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
+                  
+    app/sqli_7.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          143┆ $sql = "INSERT INTO blog (date, entry, owner) VALUES (now(),'" . $entry . "','" . $owner .
+               "')";                                                                                     
+                  
+    app/sqli_9.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          181┆ $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          219┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          220┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          221┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          222┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          223┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
+                      
+    app/user_extra.php
+    ❯❱ php.lang.security.injection.tainted-url-host.tainted-url-host
+          User data flows into the host portion of this manually-constructed URL. This could allow an attacker
+          to send data to their own server, potentially exposing sensitive data such as cookies or            
+          authorization information sent with this request. They could also probe internal servers or other   
+          resources that the server running this code can access. (This is called server-side request forgery,
+          or SSRF.) Do not allow arbitrary hosts. Instead, create an allowlist for approved hosts, or hardcode
+          the correct host.                                                                                   
+          Details: https://sg.run/Y8no                                                                        
+                                                                                                              
+          188┆ $content.= "Click the link to activate your new user:\n\nhttp://" . $server .         
+               "/bWAPP/user_activation.php?user=" . $login . "&activation_code=" . $activation_code .
+               "\n\n";                                                                               
+                    
+    app/user_new.php
+    ❯❱ php.lang.security.injection.tainted-url-host.tainted-url-host
+          User data flows into the host portion of this manually-constructed URL. This could allow an attacker
+          to send data to their own server, potentially exposing sensitive data such as cookies or            
+          authorization information sent with this request. They could also probe internal servers or other   
+          resources that the server running this code can access. (This is called server-side request forgery,
+          or SSRF.) Do not allow arbitrary hosts. Instead, create an allowlist for approved hosts, or hardcode
+          the correct host.                                                                                   
+          Details: https://sg.run/Y8no                                                                        
+                                                                                                              
+          185┆ $content.= "Click the link to activate your new user:\n\nhttp://" . $server .         
+               "/bWAPP/user_activation.php?user=" . $login . "&activation_code=" . $activation_code .
+               "\n\n";                                                                               
+                  
+    app/xmli_1.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          237┆ echo $message;
+                  
+    app/xmli_2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($key + 1);
+          185┆ <td align="center"><?php echo $key + 1?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row);
+          186┆ <td><?php echo $row;?></td>
+                        
+    app/xss_ajax_1-2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($title) . "??? Sorry, we don't have that movie :(");
+           79┆ echo xss($title) . "??? Sorry, we don't have that movie :(";
+                        
+    app/xss_ajax_2-2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(json_encode($movies));
+           84┆ echo json_encode($movies);
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities('{"movies":[{"response":"' . $title . '??? Sorry, we don\'t have that movie
+              :("}]}');                                                                                               
+          105┆ echo '{"movies":[{"response":"' . $title . '??? Sorry, we don\'t have that movie :("}]}';
+                    
+    app/xss_eval.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["date"]));
+          240┆ eval("document.write(<?php echo xss($_GET["date"])?>)");
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(xss($_GET["date"]));
+          261┆ eval("document.write(<?php echo xss($_GET["date"])?>)");
+                   
+    app/xss_get.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . xss($firstname) . " " . xss($lastname));
+          144┆ echo "Welcome " . xss($firstname) . " " . xss($lastname);
+                      
+    app/xss_href-2.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          133┆ <?php echo $message ?>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(hpp($name));
+          189┆ <td align="center"> <a href=xss_href-3.php?movie=<?php echo $row["id"]; ?>&name=<?php echo
+               hpp($name);?>&action=vote>Vote</a></td>                                                   
+                      
+    app/xss_href-3.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           47┆ $sql = "SELECT * FROM movies WHERE id = '" . sqli_check_2($movie) . "'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          149┆ <?php echo $message ?>
+                    
+    app/xss_json.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($string);
+          131┆ var JSONResponseString = '<?php echo $string ?>';
+                     
+    app/xss_login.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          140┆ $sql = "SELECT * FROM heroes WHERE login = '" . $login . "' AND password = '" . $password .
+               "'";                                                                                       
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($message);
+          180┆ echo $message;
+                        
+    app/xss_php_self.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . xss($firstname) . " " . xss($lastname));
+          144┆ echo "Welcome " . xss($firstname) . " " . xss($lastname);
+                    
+    app/xss_post.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . xss($firstname) . " " . xss($lastname));
+          144┆ echo "Welcome " . xss($firstname) . " " . xss($lastname);
+                        
+    app/xss_stored_1.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           81┆ $sql = "INSERT INTO blog (date, entry, owner) VALUES (now(),'" . $entry . "','" . $owner .
+               "')";                                                                                     
+                        
+    app/xss_stored_3.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($login);
+          246┆ <input type="hidden" name="login" value="<?php echo $login;?>">

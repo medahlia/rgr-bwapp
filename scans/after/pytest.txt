@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/home/Desktop/rgr-bwapp
+plugins: anyio-4.2.0, requests-mock-1.12.1
+collecting ... collected 24 items
+
+tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[low] PASSED [  4%]
+tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[medium] PASSED [  8%]
+tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[high] PASSED [ 12%]
+tests/test_regression.py::test_v1_sqli_normal_search_still_works[low] PASSED [ 16%]
+tests/test_regression.py::test_v1_sqli_normal_search_still_works[medium] PASSED [ 20%]
+tests/test_regression.py::test_v1_sqli_normal_search_still_works[high] PASSED [ 25%]
+tests/test_regression.py::test_v2_reflected_xss_is_encoded[low] PASSED   [ 29%]
+tests/test_regression.py::test_v2_reflected_xss_is_encoded[medium] PASSED [ 33%]
+tests/test_regression.py::test_v2_reflected_xss_is_encoded[high] PASSED  [ 37%]
+tests/test_regression.py::test_v3_stored_xss_is_encoded[low] PASSED      [ 41%]
+tests/test_regression.py::test_v3_stored_xss_is_encoded[medium] PASSED   [ 45%]
+tests/test_regression.py::test_v3_stored_xss_is_encoded[high] PASSED     [ 50%]
+tests/test_regression.py::test_v4_os_command_injection_blocked[low] PASSED [ 54%]
+tests/test_regression.py::test_v4_os_command_injection_blocked[medium] PASSED [ 58%]
+tests/test_regression.py::test_v4_os_command_injection_blocked[high] PASSED [ 62%]
+tests/test_regression.py::test_v5_php_code_injection_blocked[low] PASSED [ 66%]
+tests/test_regression.py::test_v5_php_code_injection_blocked[medium] PASSED [ 70%]
+tests/test_regression.py::test_v5_php_code_injection_blocked[high] PASSED [ 75%]
+tests/test_regression.py::test_v6_local_file_inclusion_blocked[low] PASSED [ 79%]
+tests/test_regression.py::test_v6_local_file_inclusion_blocked[medium] PASSED [ 83%]
+tests/test_regression.py::test_v6_local_file_inclusion_blocked[high] PASSED [ 87%]
+tests/test_regression.py::test_v6_allowed_language_still_works[low] PASSED [ 91%]
+tests/test_regression.py::test_v6_allowed_language_still_works[medium] PASSED [ 95%]
+tests/test_regression.py::test_v6_allowed_language_still_works[high] PASSED [100%]
+
+============================== 24 passed in 0.71s ==============================
