@@ -87,7 +87,7 @@ if(isset($_REQUEST["message"]))
     {
 
 ?>
-    <p><i><?php @eval ("echo " . $_REQUEST["message"] . ";");?></i></p>
+    <p><i><?php /* ВИПРАВЛЕННЯ (CWE-95): eval() прибрано, повідомлення виводиться як текст */ echo htmlspecialchars($_REQUEST["message"], ENT_QUOTES, "UTF-8"); ?></i></p>
 
 <?php
 
