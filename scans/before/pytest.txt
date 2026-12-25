@@ -5,29 +5,199 @@ rootdir: /Users/home/Desktop/rgr-bwapp
 plugins: anyio-4.2.0, requests-mock-1.12.1
 collecting ... collected 24 items
 
-tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[low] PASSED [  4%]
+tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[low] FAILED [  4%]
 tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[medium] PASSED [  8%]
 tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[high] PASSED [ 12%]
 tests/test_regression.py::test_v1_sqli_normal_search_still_works[low] PASSED [ 16%]
 tests/test_regression.py::test_v1_sqli_normal_search_still_works[medium] PASSED [ 20%]
 tests/test_regression.py::test_v1_sqli_normal_search_still_works[high] PASSED [ 25%]
-tests/test_regression.py::test_v2_reflected_xss_is_encoded[low] PASSED   [ 29%]
-tests/test_regression.py::test_v2_reflected_xss_is_encoded[medium] PASSED [ 33%]
+tests/test_regression.py::test_v2_reflected_xss_is_encoded[low] FAILED   [ 29%]
+tests/test_regression.py::test_v2_reflected_xss_is_encoded[medium] FAILED [ 33%]
 tests/test_regression.py::test_v2_reflected_xss_is_encoded[high] PASSED  [ 37%]
-tests/test_regression.py::test_v3_stored_xss_is_encoded[low] PASSED      [ 41%]
+tests/test_regression.py::test_v3_stored_xss_is_encoded[low] FAILED      [ 41%]
 tests/test_regression.py::test_v3_stored_xss_is_encoded[medium] PASSED   [ 45%]
 tests/test_regression.py::test_v3_stored_xss_is_encoded[high] PASSED     [ 50%]
-tests/test_regression.py::test_v4_os_command_injection_blocked[low] PASSED [ 54%]
+tests/test_regression.py::test_v4_os_command_injection_blocked[low] FAILED [ 54%]
 tests/test_regression.py::test_v4_os_command_injection_blocked[medium] PASSED [ 58%]
 tests/test_regression.py::test_v4_os_command_injection_blocked[high] PASSED [ 62%]
-tests/test_regression.py::test_v5_php_code_injection_blocked[low] PASSED [ 66%]
+tests/test_regression.py::test_v5_php_code_injection_blocked[low] FAILED [ 66%]
 tests/test_regression.py::test_v5_php_code_injection_blocked[medium] PASSED [ 70%]
 tests/test_regression.py::test_v5_php_code_injection_blocked[high] PASSED [ 75%]
-tests/test_regression.py::test_v6_local_file_inclusion_blocked[low] PASSED [ 79%]
+tests/test_regression.py::test_v6_local_file_inclusion_blocked[low] FAILED [ 79%]
 tests/test_regression.py::test_v6_local_file_inclusion_blocked[medium] PASSED [ 83%]
 tests/test_regression.py::test_v6_local_file_inclusion_blocked[high] PASSED [ 87%]
 tests/test_regression.py::test_v6_allowed_language_still_works[low] PASSED [ 91%]
 tests/test_regression.py::test_v6_allowed_language_still_works[medium] PASSED [ 95%]
 tests/test_regression.py::test_v6_allowed_language_still_works[high] PASSED [100%]
 
-============================== 24 passed in 0.60s ==============================
+=================================== FAILURES ===================================
+____________ test_v1_sqli_union_does_not_leak_password_hashes[low] _____________
+
+session = <requests.sessions.Session object at 0x10305e910>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v1_sqli_union_does_not_leak_password_hashes(session, base_url):
+        payload = "zzz' UNION SELECT 1,login,password,4,email,6,7 FROM users-- -"
+        r = session.get(f"{base_url}/sqli_1.php", params={"title": payload, "action": "search"}, timeout=15)
+>       assert SHA1_BUG not in r.text, "UNION-ін'єкція повернула хеші паролів із таблиці users"
+E       AssertionError: UNION-ін'єкція повернула хеші паролів із таблиці users
+E       assert '6885858486f...457f045affd0' not in '<!DOCTYPE h...>\n\n</html>'
+E         '6885858486f31043e5839c735d99457f045affd0' is contained here:
+E           <!DOCTYPE html>
+E           <html>
+E           
+E           <head>
+E           
+E           <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">...
+E         
+E         ...Full output truncated (160 lines hidden), use '-vv' to show
+
+tests/test_regression.py:17: AssertionError
+____________________ test_v2_reflected_xss_is_encoded[low] _____________________
+
+session = <requests.sessions.Session object at 0x104a6e9d0>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v2_reflected_xss_is_encoded(session, base_url):
+        payload = '<script>alert("XSS_R")</script>'
+        r = session.get(
+            f"{base_url}/xss_get.php",
+            params={"firstname": payload, "lastname": "Test", "form": "submit"},
+            timeout=15,
+        )
+>       assert payload not in r.text, "Сценарій повернувся в сторінку без кодування"
+E       AssertionError: Сценарій повернувся в сторінку без кодування
+E       assert '<script>ale...R")</script>' not in '<!DOCTYPE h...   \n</html>'
+E         '<script>alert("XSS_R")</script>' is contained here:
+E           <!DOCTYPE html>
+E           <html>
+E               
+E           <head>
+E                   
+E           <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">...
+E         
+E         ...Full output truncated (129 lines hidden), use '-vv' to show
+
+tests/test_regression.py:34: AssertionError
+___________________ test_v2_reflected_xss_is_encoded[medium] ___________________
+
+session = <requests.sessions.Session object at 0x10298efd0>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v2_reflected_xss_is_encoded(session, base_url):
+        payload = '<script>alert("XSS_R")</script>'
+        r = session.get(
+            f"{base_url}/xss_get.php",
+            params={"firstname": payload, "lastname": "Test", "form": "submit"},
+            timeout=15,
+        )
+        assert payload not in r.text, "Сценарій повернувся в сторінку без кодування"
+>       assert "&lt;script&gt;" in r.text, "Очікувалося HTML-кодування введених даних"
+E       AssertionError: Очікувалося HTML-кодування введених даних
+E       assert '&lt;script&gt;' in '<!DOCTYPE html>\n<html>\n    \n<head>\n        \n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n\n<!--<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Architects+Daughter">-->\n<link rel="stylesheet" type="text/css" href="stylesheets/stylesheet.css" media="screen" />\n<link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />\n\n<!--<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>-->\n<script src="js/html5.js"></script>\n\n<title>bWAPP - XSS</title>\n\n</head>\n\n<body>\n    \n<header>\n\n<h1>bWAPP</h1>\n\n<h2>an extremely buggy web app !</h2>\n\n</header>    \n\n<div id="menu">\n      \n    <table>\n        \n        <tr>\n            \n            <td><a href="portal.php">Bugs</a></td>\n            <td><a href="password_change.php">Change Password</a></td>\n            <td><a href="user_extra.php">Create User</a></td>\n            <td><a href="security_level_set.php">Set Security Level</a></td>\n            <td><a href="reset.php" onclick="return confirm(\'All settings will be cleared. Are you sure?\');">Reset</a></td>            \n            <td><a href="credits.php">Credits</a></t...ue=\'142\'>HTTP Verb Tampering</option><option value=\'143\'>Information Disclosure - Favicon</option><option value=\'144\'>Information Disclosure - Headers</option><option value=\'145\'>Information Disclosure - PHP version</option><option value=\'146\'>Information Disclosure - Robots File</option><option value=\'147\'>Insecure iFrame (Login Form)</option><option value=\'148\'>Unrestricted File Upload</option><option value=\'149\'>---------------------------  Extras  --------------------------</option><option value=\'150\'>A.I.M. - No-authentication Mode</option><option value=\'151\'>Client Access Policy File</option><option value=\'152\'>Cross-Domain Policy File</option><option value=\'153\'>Evil 666 Fuzzing Page</option><option value=\'154\'>Manual Intervention Required!</option><option value=\'155\'>Unprotected Admin Portal</option><option value=\'156\'>We Steal Secrets... (html)</option><option value=\'157\'>We Steal Secrets... (plain)</option><option value=\'158\'>WSDL File (Web Services/SOAP)</option>\n\n        </select>\n        \n        <button type="submit" name="form_bug" value="submit">Hack</button>\n        \n    </form>\n    \n</div>\n      \n</body>\n    \n</html>'
+E        +  where '<!DOCTYPE html>\n<html>\n    \n<head>\n        \n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n\n<!--<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Architects+Daughter">-->\n<link rel="stylesheet" type="text/css" href="stylesheets/stylesheet.css" media="screen" />\n<link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />\n\n<!--<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>-->\n<script src="js/html5.js"></script>\n\n<title>bWAPP - XSS</title>\n\n</head>\n\n<body>\n    \n<header>\n\n<h1>bWAPP</h1>\n\n<h2>an extremely buggy web app !</h2>\n\n</header>    \n\n<div id="menu">\n      \n    <table>\n        \n        <tr>\n            \n            <td><a href="portal.php">Bugs</a></td>\n            <td><a href="password_change.php">Change Password</a></td>\n            <td><a href="user_extra.php">Create User</a></td>\n            <td><a href="security_level_set.php">Set Security Level</a></td>\n            <td><a href="reset.php" onclick="return confirm(\'All settings will be cleared. Are you sure?\');">Reset</a></td>            \n            <td><a href="credits.php">Credits</a></t...ue=\'142\'>HTTP Verb Tampering</option><option value=\'143\'>Information Disclosure - Favicon</option><option value=\'144\'>Information Disclosure - Headers</option><option value=\'145\'>Information Disclosure - PHP version</option><option value=\'146\'>Information Disclosure - Robots File</option><option value=\'147\'>Insecure iFrame (Login Form)</option><option value=\'148\'>Unrestricted File Upload</option><option value=\'149\'>---------------------------  Extras  --------------------------</option><option value=\'150\'>A.I.M. - No-authentication Mode</option><option value=\'151\'>Client Access Policy File</option><option value=\'152\'>Cross-Domain Policy File</option><option value=\'153\'>Evil 666 Fuzzing Page</option><option value=\'154\'>Manual Intervention Required!</option><option value=\'155\'>Unprotected Admin Portal</option><option value=\'156\'>We Steal Secrets... (html)</option><option value=\'157\'>We Steal Secrets... (plain)</option><option value=\'158\'>WSDL File (Web Services/SOAP)</option>\n\n        </select>\n        \n        <button type="submit" name="form_bug" value="submit">Hack</button>\n        \n    </form>\n    \n</div>\n      \n</body>\n    \n</html>' = <Response [200]>.text
+
+tests/test_regression.py:35: AssertionError
+______________________ test_v3_stored_xss_is_encoded[low] ______________________
+
+session = <requests.sessions.Session object at 0x107304210>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v3_stored_xss_is_encoded(session, base_url):
+        marker = "XSS_S_" + uuid.uuid4().hex[:8]
+        payload = f'<script>alert("{marker}")</script>'
+        url = f"{base_url}/xss_stored_1.php"
+        try:
+            session.post(url, data={"entry": payload, "blog": "submit", "entry_add": ""}, timeout=15)
+            r = session.get(url, timeout=15)
+            assert marker in r.text, "Запис не з'явився в блозі — перевірте стенд"
+>           assert payload not in r.text, "Збережений сценарій виводиться без кодування"
+E           AssertionError: Збережений сценарій виводиться без кодування
+E           assert '<script>ale...4")</script>' not in '<!DOCTYPE h...   \n</html>'
+E             '<script>alert("XSS_S_3a161df4")</script>' is contained here:
+E               <!DOCTYPE html>
+E               <html>
+E                   
+E               <head>
+E                       
+E               <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">...
+E             
+E             ...Full output truncated (186 lines hidden), use '-vv' to show
+
+tests/test_regression.py:47: AssertionError
+__________________ test_v4_os_command_injection_blocked[low] ___________________
+
+session = <requests.sessions.Session object at 0x107304b90>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v4_os_command_injection_blocked(session, base_url):
+        # Оболонка обчислює $((6*7)) лише тоді, коли команда справді виконується.
+        payload = "127.0.0.1; echo INJ_$((6*7))"
+        r = session.post(f"{base_url}/commandi.php", data={"target": payload, "form": "submit"}, timeout=30)
+>       assert "INJ_42" not in r.text, "Друга команда оболонки виконалася на сервері"
+E       AssertionError: Друга команда оболонки виконалася на сервері
+E       assert 'INJ_42' not in '<!DOCTYPE h...n\n</html>\n'
+E         'INJ_42' is contained here:
+E           <!DOCTYPE html>
+E           <html>
+E           
+E           <head>
+E           
+E           <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">...
+E         
+E         ...Full output truncated (128 lines hidden), use '-vv' to show
+
+tests/test_regression.py:57: AssertionError
+___________________ test_v5_php_code_injection_blocked[low] ____________________
+
+session = <requests.sessions.Session object at 0x104a77990>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v5_php_code_injection_blocked(session, base_url):
+        # Якщо рядок потрапляє в eval(), PHP обчислює вираз і виводить PHPI_42.
+        payload = "'PHPI_'.(6*7)"
+        r = session.get(f"{base_url}/phpi.php", params={"message": payload}, timeout=15)
+>       assert "PHPI_42" not in r.text, "Введений рядок виконано як PHP-код"
+E       AssertionError: Введений рядок виконано як PHP-код
+E       assert 'PHPI_42' not in '<!DOCTYPE h...>\n\n</html>'
+E         'PHPI_42' is contained here:
+E           <!DOCTYPE html>
+E           <html>
+E           
+E           <head>
+E           
+E           <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">...
+E         
+E         ...Full output truncated (118 lines hidden), use '-vv' to show
+
+tests/test_regression.py:65: AssertionError
+__________________ test_v6_local_file_inclusion_blocked[low] ___________________
+
+session = <requests.sessions.Session object at 0x107306890>
+base_url = 'http://127.0.0.1:8080'
+
+    def test_v6_local_file_inclusion_blocked(session, base_url):
+        r = session.get(f"{base_url}/rlfi.php", params={"language": "/etc/passwd", "action": "go"}, timeout=15)
+>       assert "root:x:0:0" not in r.text, "Сторінка включила системний файл /etc/passwd"
+E       AssertionError: Сторінка включила системний файл /etc/passwd
+E       assert 'root:x:0:0' not in '<!DOCTYPE h...   \n</html>'
+E         'root:x:0:0' is contained here:
+E           <!DOCTYPE html>
+E           <html>
+E               
+E           <head>
+E                   
+E           <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">...
+E         
+E         ...Full output truncated (153 lines hidden), use '-vv' to show
+
+tests/test_regression.py:71: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_regression.py::test_v1_sqli_union_does_not_leak_password_hashes[low]
+FAILED tests/test_regression.py::test_v2_reflected_xss_is_encoded[low] - Asse...
+FAILED tests/test_regression.py::test_v2_reflected_xss_is_encoded[medium] - A...
+FAILED tests/test_regression.py::test_v3_stored_xss_is_encoded[low] - Asserti...
+FAILED tests/test_regression.py::test_v4_os_command_injection_blocked[low] - ...
+FAILED tests/test_regression.py::test_v5_php_code_injection_blocked[low] - As...
+FAILED tests/test_regression.py::test_v6_local_file_inclusion_blocked[low] - ...
+========================= 7 failed, 17 passed in 2.24s =========================

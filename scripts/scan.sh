@@ -28,7 +28,7 @@ docker run --rm -v "$ROOT:/src" -v trivy-cache:/root/.cache "$TRIVY_IMG" \
   fs --scanners vuln,secret,misconfig --format json \
   --output "/src/$OUT/trivy-fs.json" /src/app
 
-if [ "$PHASE" = "before" ]; then
+if [ "$PHASE" = "before" ] && [ "${SKIP_TRIVY_IMAGE:-0}" != "1" ]; then
   echo "=== [4/4] SCA образу raesene/bwapp: Trivy image ==="
   docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
     -v "$ROOT:/src" -v trivy-cache:/root/.cache "$TRIVY_IMG" \

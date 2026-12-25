@@ -1,7 +1,7 @@
                      
                      
 ┌───────────────────┐
-│ 114 Code Findings │
+│ 123 Code Findings │
 └───────────────────┘
                          
     app/admin/phpinfo.php
@@ -80,6 +80,30 @@
               charged from your account automatically: <b>" . $total_amount . " EUR</b>.</p>");                       
           111┆ echo "<p>You ordered <b>" . $ticket_quantity . "</b> movie tickets. Total amount charged
                from your account automatically: <b>" . $total_amount . " EUR</b>.</p>";                
+                    
+    app/commandi.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) .
+              "</p>");                                                                                          
+          140┆ echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
+   
+    ❯❱ php.lang.security.injection.tainted-exec.tainted-exec
+          User input is passed to a function that executes a shell command. This can lead to remote code
+          execution.                                                                                    
+          Details: https://sg.run/kxEEz                                                                 
+                                                                                                        
+          140┆ echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
+   
+   ❯❯❱ php.lang.security.tainted-exec.tainted-exec
+          Executing non-constant commands. This can lead to command injection. You should use
+          `escapeshellarg()` when using command.                                             
+          Details: https://sg.run/JAkP                                                       
+                                                                                             
+          140┆ echo "<p align=\"left\">" . shell_exec("nslookup  " . commandi($target)) . "</p>";
                           
     app/commandi_blind.php
     ❯❱ php.lang.security.injection.tainted-exec.tainted-exec
@@ -366,6 +390,38 @@
            53┆ header("Content-Length: " . filesize($file));
             ⋮┆----------------------------------------
            59┆ readfile($file) or die("Couldn't open $file.");
+                  
+    app/sqli_1.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          143┆ $sql = "SELECT * FROM movies WHERE title LIKE '%" . sqli($title) . "%'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row["title"]);
+          181┆ <td><?php echo $row["title"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["release_year"]);
+          182┆ <td align="center"><?php echo $row["release_year"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["main_character"]);
+          183┆ <td><?php echo $row["main_character"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["genre"]);
+          184┆ <td align="center"><?php echo $row["genre"]; ?></td>
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row["imdb"]);
+          185┆ <td align="center"><a href="http://www.imdb.com/title/<?php echo $row["imdb"]; ?>"
+               target="_blank">Link</a></td>                                                     
                      
     app/sqli_10-2.php
    ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
@@ -713,8 +769,8 @@
           showing data to users.                                                                             
           Details: https://sg.run/Bqqb                                                                       
                                                                                                              
-           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . xss_check_3($firstname) . " " . xss_check_3($lastname));
-          146┆ echo "Welcome " . xss_check_3($firstname) . " " . xss_check_3($lastname);
+           ▶▶┆ Autofix ▶ echo htmlentities("Welcome " . xss($firstname) . " " . xss($lastname));
+          144┆ echo "Welcome " . xss($firstname) . " " . xss($lastname);
                       
     app/xss_href-2.php
    ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
